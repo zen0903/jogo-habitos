@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>CHAOS: Gaia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="labels"></div>
+
+  <div id="loading">Carregando Gaia…</div>
+
+  <div id="title" class="hidden">
+    <div class="t-logo">
+      <div class="t-small">Uma aventura no mundo de</div>
+      <h1>CHAOS</h1>
+      <div class="t-sub">Gaia · A Nação do Oeste</div>
+    </div>
+    <div class="t-buttons">
+      <button class="btn big continuar">Continuar</button>
+      <button class="btn big novo">Novo jogo</button>
+      <button class="btn ghost codice">📖 Códice</button>
+      <button class="btn ghost autor">🎨 Arquivo do Autor</button>
+    </div>
+    <div class="t-foot">Versão 1 · Ato 1: A Cerimônia · Arte provisória</div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="objective"></div>
+    <div class="hud-btns">
+      <button id="btn-diario" class="btn round" title="Diário (J)">📓</button>
+      <button id="btn-codice" class="btn round" title="Códice">📖</button>
+      <button id="btn-menu" class="btn round" title="Menu (Esc)">☰</button>
+    </div>
+  </div>
+  <button id="prompt" class="hidden"></button>
+
+  <div id="battle-ui" class="hidden"></div>
+
+  <div id="dialog" class="hidden">
+    <img class="d-portrait" alt="">
+    <div class="d-box">
+      <div class="d-name"></div>
+      <div class="d-text"></div>
+      <div class="d-choices"></div>
+      <div class="d-next">▼</div>
+    </div>
+  </div>
+
+  <div id="panel-layer" class="hidden"></div>
+  <div id="toasts"></div>
+  <div id="card"></div>
+  <div id="fade"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
