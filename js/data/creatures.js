@@ -43,11 +43,11 @@ export const CREATURES = {
     modelo: { forma: 'quad', cor1: '#f4f7ff', cor2: '#cfe6ff', cor3: '#ffd84a', tam: 1.35, chifres: 'asas', crina: true, cauda: 'pluma', brilho: '#bfe4ff' },
   },
   umbrelis: {
-    nome: 'Umbrelis', rank: 3, tipos: ['sombra', 'trevas'],
-    descricao: 'Lince coroado com asas de mariposa e constelações rúnicas na pelagem. Ninguém registra uma aparição sua em cerimônias há séculos.',
+    nome: 'Umbrelis', rank: 3, tipos: ['sombra'],
+    descricao: 'Lince coroado com asas de mariposa e constelações rúnicas na pelagem. Ninguém registra uma aparição sua em cerimônias há séculos. É a única criatura de Sombra conhecida.',
     natureza: 'Silenciosa', valores: ['sabedoria', 'curiosidade', 'gentileza'],
     stats: { pv: 86, atq: 70, def: 68, mag: 104, res: 92, vel: 90, mov: 4 },
-    golpes: ['runa_vinculante', 'veu_da_noite', 'garra_sombria', 'olhar_sereno'],
+    golpes: ['runa_vinculante', 'veu_da_noite', 'garra_umbral', 'olhar_sereno'],
     modelo: { forma: 'felino', cor1: '#1d1830', cor2: '#3a2d63', cor3: '#e05cc8', tam: 1.25, orelhas: 'tufo', asas: 'mariposa', cauda: 'longa', coroa: true, brilho: '#e05cc8' },
   },
   hidrovante: {
@@ -171,8 +171,9 @@ export const MOVES = {
   raizes:              { nome: 'Raízes',               tipo: 'grama',  cat: 'fis', poder: 45, alcance: 'dist2' },
   esporos:             { nome: 'Esporos',              tipo: 'grama',  cat: 'mag', poder: 45, alcance: 'cruz' },
   casco:               { nome: 'Casco',                tipo: 'terra',  cat: 'sup', poder: 0,  alcance: 'self', efeito: 'def+' },
+  garra_umbral:        { nome: 'Garra Umbral',         tipo: 'sombra', cat: 'fis', poder: 55, alcance: 'diag' },
   runa_vinculante:     { nome: 'Runa Vinculante',      tipo: 'sombra',   cat: 'mag', poder: 60, alcance: 'dist2' },
-  veu_da_noite:        { nome: 'Véu da Noite',         tipo: 'trevas', cat: 'mag', poder: 50, alcance: 'cruz' },
+  veu_da_noite:        { nome: 'Véu da Noite',         tipo: 'sombra', cat: 'mag', poder: 50, alcance: 'cruz' },
   olhar_sereno:        { nome: 'Olhar Sereno',         tipo: 'luz',   cat: 'sup', poder: 0,  alcance: 'self', efeito: 'cura' },
 };
 
