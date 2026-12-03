@@ -87,11 +87,11 @@ export const CREATURES = {
 
   // ───────── RARAS ─────────
   corvelio: {
-    nome: 'Corvélio', rank: 1, tipos: ['vento', 'trevas'],
+    nome: 'Corvélio', rank: 1, tipos: ['vento'],
     descricao: 'Corvo de penas acetinadas, astuto e orgulhoso. Parceiro de Rory Glyphon.',
     natureza: 'Ardilosa', valores: ['ambicao', 'coragem', 'curiosidade'],
     stats: { pv: 66, atq: 74, def: 54, mag: 64, res: 56, vel: 92, mov: 5 },
-    golpes: ['bico_agudo', 'garra_sombria', 'vendaval', 'investida'],
+    golpes: ['bico_agudo', 'vendaval', 'corrente_ascendente', 'investida'],
     modelo: { forma: 'ave', cor1: '#23202e', cor2: '#4a3f6b', cor3: '#ffcf4a', tam: 0.9, crista: true, brilho: null },
   },
   lontrina: {
@@ -111,7 +111,32 @@ export const CREATURES = {
     modelo: { forma: 'bolinha', cor1: '#fff4c2', cor2: '#ffd84a', cor3: '#ffffff', tam: 0.65, asas: 'mariposa', antenas: true, brilho: '#fff1a0' },
   },
 
+  peconhela: {
+    nome: 'Peçonhela', rank: 1, tipos: ['venenoso'],
+    descricao: 'Pequena serpente-flor de pétalas violeta. O perfume é doce; a picada, nem tanto.',
+    natureza: 'Desconfiada', valores: ['sabedoria', 'ambicao', 'lealdade'],
+    stats: { pv: 64, atq: 62, def: 58, mag: 76, res: 66, vel: 72, mov: 4 },
+    golpes: ['toxina', 'presa_toxica', 'raizes', 'investida'],
+    modelo: { forma: 'serpente', cor1: '#9a5ad0', cor2: '#e8c8f0', cor3: '#ff8ac8', tam: 0.8, crina: true, brilho: null },
+  },
+
   // ───────── COMUNS ─────────
+  faiscolo: {
+    nome: 'Faíscolo', rank: 0, tipos: ['eletrico'],
+    descricao: 'Esquilo de pelo arrepiado que acumula eletricidade nas tempestades de verão.',
+    natureza: 'Agitada', valores: ['curiosidade', 'coragem', 'ambicao'],
+    stats: { pv: 56, atq: 60, def: 46, mag: 68, res: 50, vel: 84, mov: 5 },
+    golpes: ['faisca', 'choque', 'investida', 'corrente_ascendente'],
+    modelo: { forma: 'bolinha', cor1: '#ffd23a', cor2: '#fff3c0', cor3: '#3a2a4a', tam: 0.55, orelhas: true, raio: true, brilho: null },
+  },
+  zumbrilho: {
+    nome: 'Zumbrilho', rank: 0, tipos: ['inseto'],
+    descricao: 'Besourinho de asas transparentes que zumbe uma melodia diferente para cada pessoa.',
+    natureza: 'Curiosa', valores: ['curiosidade', 'gentileza', 'lealdade'],
+    stats: { pv: 58, atq: 62, def: 60, mag: 48, res: 52, vel: 70, mov: 4 },
+    golpes: ['ferrao', 'enxame', 'investida', 'casco'],
+    modelo: { forma: 'bolinha', cor1: '#6fae3a', cor2: '#d8f0a0', cor3: '#c8e8ff', tam: 0.5, asas: 'inseto', antenas: true, listras: true, brilho: null },
+  },
   musgalho: {
     nome: 'Musgalho', rank: 0, tipos: ['grama'],
     descricao: 'Ouriço de musgo que dorme nos canteiros. Dizem que quem o encontra terá boa colheita.',
@@ -172,6 +197,12 @@ export const MOVES = {
   esporos:             { nome: 'Esporos',              tipo: 'grama',  cat: 'mag', poder: 45, alcance: 'cruz' },
   casco:               { nome: 'Casco',                tipo: 'terra',  cat: 'sup', poder: 0,  alcance: 'self', efeito: 'def+' },
   garra_umbral:        { nome: 'Garra Umbral',         tipo: 'sombra', cat: 'fis', poder: 55, alcance: 'diag' },
+  faisca:              { nome: 'Faísca',               tipo: 'eletrico', cat: 'mag', poder: 50, alcance: 'linha2' },
+  choque:              { nome: 'Choque',               tipo: 'eletrico', cat: 'fis', poder: 45, alcance: 'adj' },
+  ferrao:              { nome: 'Ferrão',               tipo: 'inseto', cat: 'fis', poder: 45, alcance: 'diag' },
+  enxame:              { nome: 'Enxame',               tipo: 'inseto', cat: 'mag', poder: 40, alcance: 'cruz' },
+  toxina:              { nome: 'Toxina',               tipo: 'venenoso', cat: 'mag', poder: 50, alcance: 'dist2' },
+  presa_toxica:        { nome: 'Presa Tóxica',         tipo: 'venenoso', cat: 'fis', poder: 50, alcance: 'adj' },
   runa_vinculante:     { nome: 'Runa Vinculante',      tipo: 'sombra',   cat: 'mag', poder: 60, alcance: 'dist2' },
   veu_da_noite:        { nome: 'Véu da Noite',         tipo: 'sombra', cat: 'mag', poder: 50, alcance: 'cruz' },
   olhar_sereno:        { nome: 'Olhar Sereno',         tipo: 'luz',   cat: 'sup', poder: 0,  alcance: 'self', efeito: 'cura' },

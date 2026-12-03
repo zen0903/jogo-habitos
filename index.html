@@ -7,8 +7,14 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="game"></div>
-  <div id="labels"></div>
+  <div id="world">
+    <img id="bg" class="px" alt="">
+    <img id="bg2" class="px" alt="">
+    <div id="actors"></div>
+    <div id="fx"></div>
+  </div>
+
+  <div id="screen"></div>
 
   <div id="loading">Carregando Gaia…</div>
 
@@ -21,26 +27,18 @@
     <div class="t-buttons">
       <button class="btn big continuar">Continuar</button>
       <button class="btn big novo">Novo jogo</button>
-      <button class="btn ghost codice">📖 Códice</button>
-      <button class="btn ghost autor">🎨 Arquivo do Autor</button>
+      <div class="t-row">
+        <button class="btn ghost codice">📖 Códice</button>
+        <button class="btn ghost tipos">🔥 Tipos</button>
+        <button class="btn ghost autor">🎨 Arquivo do Autor</button>
+        <button class="btn ghost som" title="Som">🔊</button>
+      </div>
     </div>
-    <div class="t-foot">Versão 1 · Ato 1: A Cerimônia · Arte provisória</div>
+    <div class="t-foot">Versão 2 · Ato 1: A Cerimônia · Arte provisória feita em código</div>
   </div>
-
-  <div id="hud" class="hidden">
-    <div id="objective"></div>
-    <div class="hud-btns">
-      <button id="btn-diario" class="btn round" title="Diário (J)">📓</button>
-      <button id="btn-codice" class="btn round" title="Códice">📖</button>
-      <button id="btn-menu" class="btn round" title="Menu (Esc)">☰</button>
-    </div>
-  </div>
-  <button id="prompt" class="hidden"></button>
-
-  <div id="battle-ui" class="hidden"></div>
 
   <div id="dialog" class="hidden">
-    <img class="d-portrait" alt="">
+    <div class="d-speaker hidden"><img class="d-partner px hidden" alt=""><img class="d-bust px" alt=""></div>
     <div class="d-box">
       <div class="d-name"></div>
       <div class="d-text"></div>
@@ -49,6 +47,7 @@
     </div>
   </div>
 
+  <div id="link" class="hidden"></div>
   <div id="panel-layer" class="hidden"></div>
   <div id="toasts"></div>
   <div id="card"></div>

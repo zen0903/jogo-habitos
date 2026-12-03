@@ -1,27 +1,34 @@
 # CHAOS: Gaia
 
-RPG de aventura e mistério ambientado em **Gaia, a Nação do Oeste**, do mundo de *CHAOS*.
+RPG tático de aventura e mistério em **pixel art 2D**, ambientado em **Gaia, a Nação do Oeste**, do mundo de *CHAOS*.
 A história se passa três anos antes do primeiro livro, com **Zennycky "Zenny" Glyphon** (12 anos) como protagonista.
 
-## Versão 1: Ato 1, "A Cerimônia"
+## Versão 2: Ato 1, "A Cerimônia" (três dias)
 
-- **Castelo de Etérea** explorável em 3D (dia e noite).
-- **Conversas com escolhas** que revelam as aptidões de Zenny (coragem, sabedoria, lealdade, curiosidade, gentileza, ambição) e mudam as relações.
-- **Teste de Potencial** e **Cerimônia de Escolha** com contrato mútuo: a criatura também precisa querer o aspirante, e tentar pode falhar.
-- **Criaturas divinas** (nome provisório) em quatro ranques: comum, rara, mítica e lendária.
-- **Batalha tática** em grade: duplas de personagem e criatura, tipos, golpes com alcances diferentes.
-- **Códice** com filtros e ordenação, **ficha de personagens**, **diário de investigação** e **mapa de Gaia**.
-- **Arquivo do Autor**: lista tudo o que ainda é provisório. Dá para **enviar os seus desenhos** de criaturas e personagens, que substituem a arte provisória (ficam salvos no navegador).
+- **Dia 1:** rotina no castelo, café com Klaus, treino no pátio (você comanda a Hidrovante do Erick), biblioteca e uma conversa no telhado à noite.
+- **Dia 2:** o Teste de Potencial, o castelo em alvoroço, o nome raspado na biblioteca e a visita de Klaus à noite.
+- **Dia 3:** a Cerimônia de Escolha, a **prova de Umbrelis** (três situações, sem sorteio: o resultado depende das escolhas e aptidões de Zenny), o escândalo e o duelo.
+
+### Sistemas
+
+- **Batalha tática isométrica**: duplas de personagem e criatura, terrenos com altura, água e rochas, golpes com alcances diferentes, **prévia do dano** antes de confirmar.
+- **Vínculo** (%) entre personagem e criatura, que melhora os atributos.
+- **Habilidade do guerreiro** (uma vez por batalha, sem gastar a vez).
+- **11 tipos** definidos pelo autor, com vantagens, reduções e imunidades. Dano em **amarelo** (normal), **cinza** (reduzido) e **vermelho** (super eficaz). Tabela completa no jogo.
+- **Diálogos** com retratos expressivos e a criatura parceira atrás do personagem.
+- **Trilha sonora chiptune** original, gerada em tempo real.
+- **Códice**, fichas de personagens, **diário de investigação**, mapa de Gaia e **Arquivo do Autor** (envie seus desenhos para substituir a arte provisória).
+
+## Arte
+
+Toda a arte provisória (retratos, criaturas, cenários, tabuleiro) é **desenhada por código** em `js/art/`:
+formas suaves em baixa resolução, depois convertidas em pixel art com paleta limitada e contorno.
+Qualquer peça pode ser substituída por um desenho do autor pelo próprio jogo.
 
 ## Como jogar
 
-Abra `index.html` por um servidor web (por exemplo, o GitHub Pages).
-Por usar módulos JavaScript, o jogo não abre com duplo clique no arquivo.
-
-- **Andar:** WASD, setas ou tocar no chão
-- **Interagir:** E, ou o botão que aparece na tela
-- **Diário:** J · **Menu:** Esc
-- O progresso é salvo no próprio navegador.
+Abra pelo GitHub Pages (ou qualquer servidor web). Por usar módulos JavaScript, não abre com duplo clique no arquivo.
+Funciona com mouse, toque e teclado (Enter avança o texto; 1, 2, 3 escolhem opções). O progresso fica salvo no navegador.
 
 ## Onde mexer
 
@@ -29,11 +36,11 @@ Por usar módulos JavaScript, o jogo não abre com duplo clique no arquivo.
 |---|---|
 | Criaturas, golpes, ranques e regra do contrato | `js/data/creatures.js` |
 | Tipos e vantagens | `js/data/types.js` |
-| Personagens | `js/data/characters.js` |
+| Personagens, aparência e habilidades | `js/data/characters.js` |
 | Cidades do mapa | `js/data/cities.js` |
 | Roteiro e diálogos do Ato 1 | `js/story.js` |
 | Batalha | `js/scenes/battle.js` |
+| Arte (retratos, criaturas, cenários) | `js/art/` |
+| Música e sons | `js/audio.js` |
 
-Tudo o que está marcado como provisório (criaturas, tipos, aparências, o Mestre da Cerimônia, as três cidades sem nome) existe para o autor substituir.
-
-Usa [three.js](https://threejs.org) (licença MIT, em `vendor/`).
+Fonte: Pixelify Sans (SIL Open Font License, em `vendor/fonts/`).
