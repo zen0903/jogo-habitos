@@ -1,7 +1,7 @@
 // Interface em HTML sobre o 3D: diálogos, escolhas, painéis e avisos.
 import { CHARACTERS } from './data/characters.js';
 import { CREATURES, RANKS, VALORES, MOVES, affinity } from './data/creatures.js';
-import { TYPES } from './data/types.js';
+import { TYPES, pairEffect } from './data/types.js';
 import { CITIES } from './data/cities.js';
 import { state, applyEffects, save, getArt, setArt } from './state.js';
 import { portrait, clearPortrait } from './models.js';
@@ -229,6 +229,9 @@ export function openCodex(startId) {
       <option value="rank">Ordenar: ranque</option><option value="nome">Ordenar: nome</option>
       ${Object.entries(STAT_NAMES).map(([k, n]) => `<option value="${k}">Ordenar: ${n}</option>`).join('')}
     </select>`;
+  const tb = el('button', 'btn small ghost', '🔥 Tabela de tipos');
+  tb.onclick = () => openTypes();
+  filters.appendChild(tb);
   filters.querySelectorAll('select').forEach(s => s.onchange = () => { f[s.dataset.k] = s.value; render(); });
 
   let sel = startId || null;
@@ -441,11 +444,35 @@ export function openAuthor() {
   openPanel('Arquivo do Autor', wrap, { wide: true });
 }
 
+// ── Tabela de tipos ──
+export function openTypes() {
+  const wrap = el('div', 'types');
+  const ids = Object.keys(TYPES);
+  const cell = (a, d) => {
+    const v = pairEffect(a, d);
+    const cls = v === 0 ? 'zero' : v > 1 ? 'sup' : v < 1 ? 'nv' : 'neu';
+    const txt = v === 0 ? '0' : v > 1 ? '×1,5' : v < 1 ? '×0,67' : '';
+    return `<td class="${cls}" title="${TYPES[a].nome} → ${TYPES[d].nome}">${txt}</td>`;
+  };
+  wrap.innerHTML = `
+    <p class="muted">Linha = tipo do <b>golpe</b>. Coluna = tipo de <b>quem recebe</b>.
+    <span class="chip" style="background:#ff6a5a">×1,5 super eficaz</span>
+    <span class="chip" style="background:#c9c9c9">×0,67 reduzido</span>
+    <span class="chip" style="background:#777;color:#fff">0 sem efeito</span>
+    Na batalha, o número de dano aparece em <b style="color:#c8a000">amarelo</b> (normal), <b style="color:#888">cinza</b> (reduzido) e <b style="color:#e0301f">vermelho</b> (super eficaz).</p>
+    <div class="t-scroll"><table class="tmatrix">
+      <tr><th></th>${ids.map(d => `<th title="${TYPES[d].nome}">${TYPES[d].icone}<br><small>${TYPES[d].nome}</small></th>`).join('')}</tr>
+      ${ids.map(a => `<tr><th class="rowh" style="background:${TYPES[a].cor}">${TYPES[a].icone} ${TYPES[a].nome}</th>${ids.map(d => cell(a, d)).join('')}</tr>`).join('')}
+    </table></div>`;
+  openPanel('Tabela de Tipos', wrap, { wide: true });
+}
+
 // ── Menu ──
 export function openMenu(onTitle) {
   const wrap = el('div', 'menu-list');
   const items = [
     ['📖 Códice das criaturas', openCodex],
+    ['🔥 Tabela de tipos', openTypes],
     ['👥 Personagens', openCharacters],
     ['📓 Diário de investigação', openJournal],
     ['🗺️ Mapa de Gaia', openMap],

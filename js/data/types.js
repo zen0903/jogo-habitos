@@ -1,35 +1,51 @@
-// Tipos provisórios. Os quatro primeiros vêm dos quatro tronos Teonis
-// (Aeris, Hidrus, Floris, Litus). O autor pode renomear ou trocar à vontade.
+// TIPOS, definidos pelo autor.
+// Os quatro primeiros vêm dos quatro tronos Teonis (Aeris, Hidrus, Floris, Litus).
+//
+// Cada tipo é descrito pelo que os SEUS golpes fazem contra cada defensor:
+//   forte  -> dano x1,5 (super eficaz)
+//   fraco  -> dano x0,67 (reduzido)
+//   imune  -> dano x0 (o defensor não é afetado)
+// Quem não aparece na lista recebe dano normal.
 
 export const TYPES = {
-  ar:     { nome: 'Ar',     trono: 'Aeris',  cor: '#9fd8ff', icone: '🌬️' },
-  agua:   { nome: 'Água',   trono: 'Hidrus', cor: '#3f8cff', icone: '💧' },
-  flora:  { nome: 'Flora',  trono: 'Floris', cor: '#5cc95c', icone: '🌿' },
-  terra:  { nome: 'Terra',  trono: 'Litus',  cor: '#b5874f', icone: '⛰️' },
-  fogo:   { nome: 'Fogo',   trono: null,     cor: '#ff7a3d', icone: '🔥' },
-  luz:    { nome: 'Luz',    trono: null,     cor: '#ffd84a', icone: '☀️' },
-  sombra: { nome: 'Sombra', trono: null,     cor: '#6b4fa3', icone: '🌑' },
-  runa:   { nome: 'Runa',   trono: null,     cor: '#e05cc8', icone: '✴️' },
+  vento:     { nome: 'Vento',     trono: 'Aeris',  cor: '#9fd8ff', icone: '🌬️' },
+  agua:      { nome: 'Água',      trono: 'Hidrus', cor: '#3f8cff', icone: '💧' },
+  grama:     { nome: 'Grama',     trono: 'Floris', cor: '#5cc95c', icone: '🌿' },
+  terra:     { nome: 'Terra',     trono: 'Litus',  cor: '#b5874f', icone: '⛰️' },
+  fogo:      { nome: 'Fogo',      trono: null,     cor: '#ff7a3d', icone: '🔥' },
+  luz:       { nome: 'Luz',       trono: null,     cor: '#ffd84a', icone: '☀️' },
+  trevas:    { nome: 'Trevas',    trono: null,     cor: '#6b4fa3', icone: '🌑' },
+  inseto:    { nome: 'Inseto',    trono: null,     cor: '#a8c43a', icone: '🐛' },
+  eletrico:  { nome: 'Elétrico',  trono: null,     cor: '#ffe14a', icone: '⚡' },
+  venenoso:  { nome: 'Venenoso',  trono: null,     cor: '#b052d6', icone: '☠️' },
+  sombra:    { nome: 'Sombra',    trono: null,     cor: '#8a8fa8', icone: '👻' },
 };
 
-// Vantagens: atacante -> lista de tipos contra os quais é forte (x1.5).
-// A relação inversa é fraca (x0.67).
-export const STRONG = {
-  agua:   ['fogo', 'terra'],
-  fogo:   ['flora', 'ar'],
-  flora:  ['terra', 'agua'],
-  terra:  ['fogo', 'luz'],
-  ar:     ['flora', 'runa'],
-  luz:    ['sombra', 'ar'],
-  sombra: ['runa', 'luz'],
-  runa:   ['luz', 'agua'],
+export const ATAQUE = {
+  vento:    { forte: ['grama'] },
+  agua:     { forte: ['terra'] },
+  grama:    { forte: ['agua', 'terra'] },
+  terra:    { forte: ['fogo', 'luz', 'trevas'], imune: ['vento'] },
+  fogo:     { forte: ['grama', 'inseto', 'vento'], fraco: ['agua', 'terra'] },
+  luz:      { forte: ['trevas'] },
+  trevas:   { forte: ['luz'] },
+  inseto:   { forte: ['grama'], fraco: ['vento', 'fogo'] },
+  eletrico: { forte: ['vento', 'agua'], fraco: ['grama'], imune: ['terra'] },
+  venenoso: { forte: ['grama', 'inseto'], fraco: ['terra', 'luz'] },
+  sombra:   { forte: ['eletrico', 'terra'], fraco: ['fogo'], imune: ['trevas'] },
 };
 
-export function effectiveness(atkType, defTypes) {
+// Multiplicador de um golpe de tipo `atk` contra um defensor com os tipos `defTypes`.
+export function effectiveness(atk, defTypes) {
+  const a = ATAQUE[atk] || {};
   let mult = 1;
   for (const d of defTypes) {
-    if (STRONG[atkType]?.includes(d)) mult *= 1.5;
-    else if (STRONG[d]?.includes(atkType)) mult *= 0.67;
+    if (a.imune?.includes(d)) return 0;
+    if (a.forte?.includes(d)) mult *= 1.5;
+    else if (a.fraco?.includes(d)) mult *= 0.67;
   }
   return mult;
 }
+
+// Efeito de um único par (para a tabela de tipos): 0, 0.67, 1 ou 1.5.
+export function pairEffect(atk, def) { return effectiveness(atk, [def]); }

@@ -161,9 +161,10 @@ button { font-family: inherit; }
 .hpbar i { display: block; height: 100%; background: #5cd65c; transition: width .3s; }
 .hpbar.inimigo i { background: #ff5a5a; }
 .hpbar.done { opacity: .5; }
-.float { position: absolute; transform: translate(-50%, -50%); font-size: 26px; font-weight: 900; color: #fff; -webkit-text-stroke: 2px var(--ink); animation: floatup 1.3s forwards; pointer-events: none; white-space: nowrap; }
-.float.super { color: #ffcf3a; font-size: 32px; }
-.float.weak { color: #cfcfcf; }
+.float { position: absolute; transform: translate(-50%, -50%); font-size: 26px; font-weight: 900; color: #ffd84a; -webkit-text-stroke: 2px var(--ink); animation: floatup 1.3s forwards; pointer-events: none; white-space: nowrap; }
+.float.super { color: #ff4a3d; font-size: 32px; }
+.float.weak { color: #b8b8b8; }
+.float.imune { color: #b8b8b8; font-size: 20px; }
 .float.heal { color: #6cff8a; }
 .float.buff { color: #8fd0ff; font-size: 20px; }
 .float.ko { color: #ff8a8a; font-size: 22px; }
@@ -195,3 +196,13 @@ button { font-family: inherit; }
   .b-actions { bottom: 64px; }
   .b-move { font-size: 13px; padding: 6px 8px; }
 }
+
+/* tabela de tipos */
+.t-scroll { overflow: auto; max-height: 62vh; margin-top: 8px; }
+.tmatrix { border-collapse: collapse; font-size: 12px; }
+.tmatrix th, .tmatrix td { border: 1px solid #d8ccb0; padding: 4px 5px; text-align: center; min-width: 46px; }
+.tmatrix th small { font-weight: normal; }
+.tmatrix .rowh { text-align: left; white-space: nowrap; color: var(--ink); position: sticky; left: 0; }
+.tmatrix td.sup { background: #ff6a5a; color: #fff; font-weight: bold; }
+.tmatrix td.nv { background: #d6d6d6; color: #555; }
+.tmatrix td.zero { background: #666; color: #fff; font-weight: bold; }

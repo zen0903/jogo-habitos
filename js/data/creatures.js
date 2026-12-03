@@ -35,7 +35,7 @@ export const VALORES = {
 export const CREATURES = {
   // ───────── LENDÁRIAS ─────────
   zefirante: {
-    nome: 'Zefirante', rank: 3, tipos: ['ar', 'luz'],
+    nome: 'Zefirante', rank: 3, tipos: ['vento', 'luz'],
     descricao: 'Cervo celeste de chifres em forma de asas. Por tradição, responde aos herdeiros do trono Aeris.',
     natureza: 'Altiva', valores: ['coragem', 'ambicao', 'lealdade'],
     stats: { pv: 92, atq: 78, def: 70, mag: 95, res: 80, vel: 96, mov: 4 },
@@ -43,7 +43,7 @@ export const CREATURES = {
     modelo: { forma: 'quad', cor1: '#f4f7ff', cor2: '#cfe6ff', cor3: '#ffd84a', tam: 1.35, chifres: 'asas', crina: true, cauda: 'pluma', brilho: '#bfe4ff' },
   },
   umbrelis: {
-    nome: 'Umbrelis', rank: 3, tipos: ['sombra', 'runa'],
+    nome: 'Umbrelis', rank: 3, tipos: ['sombra', 'trevas'],
     descricao: 'Lince coroado com asas de mariposa e constelações rúnicas na pelagem. Ninguém registra uma aparição sua em cerimônias há séculos.',
     natureza: 'Silenciosa', valores: ['sabedoria', 'curiosidade', 'gentileza'],
     stats: { pv: 86, atq: 70, def: 68, mag: 104, res: 92, vel: 90, mov: 4 },
@@ -69,7 +69,7 @@ export const CREATURES = {
     modelo: { forma: 'felino', cor1: '#ffbe3b', cor2: '#fff1b8', cor3: '#ff7a3d', tam: 1.05, juba: true, cauda: 'tufo', brilho: '#ffd84a' },
   },
   brumacervo: {
-    nome: 'Brumacervo', rank: 2, tipos: ['flora', 'ar'],
+    nome: 'Brumacervo', rank: 2, tipos: ['grama', 'vento'],
     descricao: 'Corça das névoas do norte, vista perto de Celthos. Musgo e flores brotam por onde passa.',
     natureza: 'Tímida', valores: ['gentileza', 'curiosidade', 'sabedoria'],
     stats: { pv: 80, atq: 60, def: 70, mag: 86, res: 88, vel: 84, mov: 4 },
@@ -87,7 +87,7 @@ export const CREATURES = {
 
   // ───────── RARAS ─────────
   corvelio: {
-    nome: 'Corvélio', rank: 1, tipos: ['ar', 'sombra'],
+    nome: 'Corvélio', rank: 1, tipos: ['vento', 'trevas'],
     descricao: 'Corvo de penas acetinadas, astuto e orgulhoso. Parceiro de Rory Glyphon.',
     natureza: 'Ardilosa', valores: ['ambicao', 'coragem', 'curiosidade'],
     stats: { pv: 66, atq: 74, def: 54, mag: 64, res: 56, vel: 92, mov: 5 },
@@ -103,7 +103,7 @@ export const CREATURES = {
     modelo: { forma: 'quad', cor1: '#8a5a3c', cor2: '#e8cfb0', cor3: '#3f8cff', tam: 0.75, orelhas: 'redonda', cauda: 'longa', brilho: null },
   },
   luminea: {
-    nome: 'Lumínea', rank: 1, tipos: ['luz', 'ar'],
+    nome: 'Lumínea', rank: 1, tipos: ['luz', 'vento'],
     descricao: 'Mariposa de luz que dança nas noites de primavera dos jardins de Etérea.',
     natureza: 'Sonhadora', valores: ['gentileza', 'sabedoria', 'curiosidade'],
     stats: { pv: 58, atq: 40, def: 50, mag: 84, res: 76, vel: 82, mov: 5 },
@@ -113,7 +113,7 @@ export const CREATURES = {
 
   // ───────── COMUNS ─────────
   musgalho: {
-    nome: 'Musgalho', rank: 0, tipos: ['flora'],
+    nome: 'Musgalho', rank: 0, tipos: ['grama'],
     descricao: 'Ouriço de musgo que dorme nos canteiros. Dizem que quem o encontra terá boa colheita.',
     natureza: 'Preguiçosa', valores: ['gentileza', 'lealdade', 'sabedoria'],
     stats: { pv: 64, atq: 52, def: 66, mag: 56, res: 60, vel: 44, mov: 3 },
@@ -137,7 +137,7 @@ export const CREATURES = {
     modelo: { forma: 'quad', cor1: '#ff6b3d', cor2: '#ffd0a0', cor3: '#ffd84a', tam: 0.6, cauda: 'chama', brilho: '#ff9a5d' },
   },
   brisote: {
-    nome: 'Brisote', rank: 0, tipos: ['ar'],
+    nome: 'Brisote', rank: 0, tipos: ['vento'],
     descricao: 'Pardalzinho redondo que pega carona nas correntes de vento.',
     natureza: 'Alegre', valores: ['curiosidade', 'gentileza', 'coragem'],
     stats: { pv: 54, atq: 56, def: 44, mag: 58, res: 50, vel: 86, mov: 5 },
@@ -156,11 +156,11 @@ export const CREATURES = {
 
 export const MOVES = {
   investida:           { nome: 'Investida',            tipo: 'terra',  cat: 'fis', poder: 40, alcance: 'adj' },
-  bico_agudo:          { nome: 'Bico Agudo',           tipo: 'ar',     cat: 'fis', poder: 45, alcance: 'diag' },
-  garra_sombria:       { nome: 'Garra Sombria',        tipo: 'sombra', cat: 'fis', poder: 55, alcance: 'diag' },
+  bico_agudo:          { nome: 'Bico Agudo',           tipo: 'vento',     cat: 'fis', poder: 45, alcance: 'diag' },
+  garra_sombria:       { nome: 'Garra Noturna',        tipo: 'trevas', cat: 'fis', poder: 55, alcance: 'diag' },
   tremor:              { nome: 'Tremor',               tipo: 'terra',  cat: 'fis', poder: 45, alcance: 'cruz' },
-  vendaval:            { nome: 'Vendaval',             tipo: 'ar',     cat: 'mag', poder: 50, alcance: 'linha3' },
-  corrente_ascendente: { nome: 'Corrente Ascendente',  tipo: 'ar',     cat: 'sup', poder: 0,  alcance: 'self', efeito: 'vel+' },
+  vendaval:            { nome: 'Vendaval',             tipo: 'vento',     cat: 'mag', poder: 50, alcance: 'linha3' },
+  corrente_ascendente: { nome: 'Corrente Ascendente',  tipo: 'vento',     cat: 'sup', poder: 0,  alcance: 'self', efeito: 'vel+' },
   lanca_de_luz:        { nome: 'Lança de Luz',         tipo: 'luz',    cat: 'mag', poder: 60, alcance: 'linha2' },
   raio_solar:          { nome: 'Raio Solar',           tipo: 'luz',    cat: 'mag', poder: 55, alcance: 'linha3' },
   canto_de_aurora:     { nome: 'Canto de Aurora',      tipo: 'luz',    cat: 'sup', poder: 0,  alcance: 'self', efeito: 'cura' },
@@ -168,12 +168,12 @@ export const MOVES = {
   jato:                { nome: 'Jato',                 tipo: 'agua',   cat: 'mag', poder: 50, alcance: 'linha3' },
   mare_alta:           { nome: 'Maré Alta',            tipo: 'agua',   cat: 'mag', poder: 45, alcance: 'cruz' },
   nevoa:               { nome: 'Névoa',                tipo: 'agua',   cat: 'sup', poder: 0,  alcance: 'self', efeito: 'def+' },
-  raizes:              { nome: 'Raízes',               tipo: 'flora',  cat: 'fis', poder: 45, alcance: 'dist2' },
-  esporos:             { nome: 'Esporos',              tipo: 'flora',  cat: 'mag', poder: 45, alcance: 'cruz' },
+  raizes:              { nome: 'Raízes',               tipo: 'grama',  cat: 'fis', poder: 45, alcance: 'dist2' },
+  esporos:             { nome: 'Esporos',              tipo: 'grama',  cat: 'mag', poder: 45, alcance: 'cruz' },
   casco:               { nome: 'Casco',                tipo: 'terra',  cat: 'sup', poder: 0,  alcance: 'self', efeito: 'def+' },
-  runa_vinculante:     { nome: 'Runa Vinculante',      tipo: 'runa',   cat: 'mag', poder: 60, alcance: 'dist2' },
-  veu_da_noite:        { nome: 'Véu da Noite',         tipo: 'sombra', cat: 'mag', poder: 50, alcance: 'cruz' },
-  olhar_sereno:        { nome: 'Olhar Sereno',         tipo: 'runa',   cat: 'sup', poder: 0,  alcance: 'self', efeito: 'cura' },
+  runa_vinculante:     { nome: 'Runa Vinculante',      tipo: 'sombra',   cat: 'mag', poder: 60, alcance: 'dist2' },
+  veu_da_noite:        { nome: 'Véu da Noite',         tipo: 'trevas', cat: 'mag', poder: 50, alcance: 'cruz' },
+  olhar_sereno:        { nome: 'Olhar Sereno',         tipo: 'luz',   cat: 'sup', poder: 0,  alcance: 'self', efeito: 'cura' },
 };
 
 // Chance de um contrato dar certo.

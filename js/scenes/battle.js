@@ -167,7 +167,7 @@ export function createBattle({ mapa = 'patio', aliados, inimigos, onEnd, titulo 
     if (x < 0 || y < 0 || x >= W || y >= H) return false;
     const k = grid[y][x];
     if (k === 'p') return false;
-    if (k === 'a' && !u.c.tipos.some(t => t === 'agua' || t === 'ar')) return false;
+    if (k === 'a' && !u.c.tipos.some(t => t === 'agua' || t === 'vento')) return false;
     return true;
   };
   function reachable(u) {
@@ -214,9 +214,10 @@ export function createBattle({ mapa = 'patio', aliados, inimigos, onEnd, titulo 
     const D = (m.cat === 'fis' ? d.st.def : d.st.res) * (1 + 0.25 * d.buffs.def);
     const eff = effectiveness(m.tipo, d.c.tipos);
     const stab = a.c.tipos.includes(m.tipo) ? 1.2 : 1;
-    const flor = grid[a.y][a.x] === 'f' && m.tipo === 'flora' ? 1.2 : 1;
+    const flor = grid[a.y][a.x] === 'f' && m.tipo === 'grama' ? 1.2 : 1;
     const r = (rand ? 0.9 + Math.random() * 0.2 : 1) * (a.lado === 'inimigo' ? forcaInimiga : 1);
-    return { dmg: Math.max(1, Math.round(m.poder * 0.5 * (A / D) * eff * stab * flor * r)), eff };
+    const dmg = eff === 0 ? 0 : Math.max(1, Math.round(m.poder * 0.5 * (A / D) * eff * stab * flor * r));
+    return { dmg, eff };
   }
 
   // ── câmera ──
@@ -305,7 +306,7 @@ export function createBattle({ mapa = 'patio', aliados, inimigos, onEnd, titulo 
       let hint = '';
       if (m.cat !== 'sup' && enemies.length) {
         const best = Math.max(...enemies.map(e => effectiveness(m.tipo, e.c.tipos)));
-        hint = best > 1 ? '<em class="sup">Super eficaz!</em>' : best < 1 ? '<em class="nv">Pouco eficaz</em>' : '';
+        hint = best === 0 ? '<em class="nv">Sem efeito</em>' : best > 1 ? '<em class="sup">Super eficaz!</em>' : best < 1 ? '<em class="nv">Pouco eficaz</em>' : '';
       }
       const b = document.createElement('button');
       b.className = 'b-move';
@@ -393,6 +394,7 @@ export function createBattle({ mapa = 'patio', aliados, inimigos, onEnd, titulo 
     for (const d of hits) {
       const { dmg, eff } = calcDamage(a, d, moveId);
       d.pv = Math.max(0, d.pv - dmg);
+      if (eff === 0) { floatText(d, 'Sem efeito', 'imune'); showBanner(`Não afeta ${d.c.nome}…`, 900); await sleep(500); continue; }
       floatText(d, '-' + dmg, eff > 1 ? 'super' : eff < 1 ? 'weak' : '');
       if (eff > 1) showBanner('Super eficaz!!', 900, 'super');
       else if (eff < 1) showBanner('Não foi muito eficaz…', 900);
@@ -529,6 +531,7 @@ export function createBattle({ mapa = 'patio', aliados, inimigos, onEnd, titulo 
           if (!hits.length) continue;
           let s = 0;
           for (const h of hits) { const d = calcDamage(e, h, g, false).dmg; s += d + (d >= h.pv ? 40 : 0); }
+          if (s <= 0) continue;
           if (s > best.score) best = { score: s, move: [mx, my], golpe: g, tx, ty };
         }
       }
