@@ -6,6 +6,8 @@
 //   fraco  -> dano x0,67 (reduzido)
 //   imune  -> dano x0 (o defensor não é afetado)
 // Quem não aparece na lista recebe dano normal.
+// Regra do autor: toda resistência (fraco) tem a vantagem no sentido contrário,
+// exceto Grama contra Elétrico (Elétrico é reduzido em Grama, mas Grama não ganha vantagem).
 
 export const TYPES = {
   vento:     { nome: 'Vento',     trono: 'Aeris',  cor: '#9fd8ff', icone: '🌬️' },
@@ -22,12 +24,12 @@ export const TYPES = {
 };
 
 export const ATAQUE = {
-  vento:    { forte: ['grama'] },
-  agua:     { forte: ['terra'] },
+  vento:    { forte: ['grama', 'inseto'] },
+  agua:     { forte: ['terra', 'fogo'] },
   grama:    { forte: ['agua', 'terra'] },
-  terra:    { forte: ['fogo', 'luz', 'trevas'], imune: ['vento'] },
-  fogo:     { forte: ['grama', 'inseto', 'vento'], fraco: ['agua', 'terra'] },
-  luz:      { forte: ['trevas'] },
+  terra:    { forte: ['fogo', 'luz', 'trevas', 'venenoso'], imune: ['vento'] },
+  fogo:     { forte: ['grama', 'inseto', 'vento', 'sombra'], fraco: ['agua', 'terra'] },
+  luz:      { forte: ['trevas', 'venenoso'] },
   trevas:   { forte: ['luz'] },
   inseto:   { forte: ['grama'], fraco: ['vento', 'fogo'] },
   eletrico: { forte: ['vento', 'agua'], fraco: ['grama'], imune: ['terra'] },
